@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Clicker</title>
+<link rel="icon" href="clicker.png" type="image/png" />
+<style>
+  html,body{height:100%;margin:0}
+  body{
+    background:#000;
+    display:grid;
+    place-items:center;
+    user-select:none;
+    -webkit-user-select:none;
+    cursor:pointer;
+    font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  }
+  #counter{
+    color:#fff;
+    font-size:12vw;
+    line-height:1;
+    font-weight:700;
+    will-change:transform;
+    transition:transform 120ms cubic-bezier(.2,.8,.2,1);
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+  }
+  #hint{
+    position:fixed;
+    bottom:18px;
+    width:100%;
+    text-align:center;
+    color:rgba(255,255,255,.18);
+    font-size:14px;
+    pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .pop{transform:scale(1.12);} 
+</style>
+</head>
+<body>
+  <div id="counter" aria-live="polite">0</div>
+  <div id="hint">tap or click anywhere</div>
+<script>
+  (function(){
+    const counter = document.getElementById('counter');
+    const hint = document.getElementById('hint');
+    let value = 0;
+    function update(){
+      value += 1;
+      counter.textContent = value;
+      counter.classList.add('pop');
+      setTimeout(()=>counter.classList.remove('pop'),120);
+      if(hint) hint.style.opacity = '0';
+    }
+    document.addEventListener('pointerdown', function(e){
+      update();
+    }, {passive:true});
+    document.addEventListener('keydown', function(e){
+      if(e.code === 'Space' || e.code === 'Enter'){
+        e.preventDefault();
+        update();
+      }
+    });
+    document.addEventListener('selectstart', e=>e.preventDefault());
+    window.addEventListener('load', ()=> counter.focus?.());
+  }());
+</script>
+</body>
+</html>
